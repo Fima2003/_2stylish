@@ -43,38 +43,41 @@ class _SetUpAccountScreenState extends State<SetUpAccountScreen> {
         }
       },
       builder: (context, state) => Scaffold(
-        body: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          children: [
-            SizedBox(height: 63),
-            Text('Set up\naccount', style: AppTextStyles.h1),
-            const SizedBox(height: 36),
-            InputField(
-              beforeIcon: 'assets/icons/user.svg',
-              placeholder: 'Enter any text',
-              controller: _textCtrl,
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: state.status == SetupStatus.submitting
-                  ? null
-                  : () async => BlocProvider.of<SetupCubit>(context).submit(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.accent,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                fixedSize: Size(279, 55),
+        body: SafeArea(
+          child: ListView(
+            physics: NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            children: [
+              SizedBox(height: 63),
+              Text('Set up\naccount', style: AppTextStyles.h1),
+              const SizedBox(height: 36),
+              InputField(
+                beforeIcon: 'assets/icons/user.svg',
+                placeholder: 'Enter any text',
+                controller: _textCtrl,
               ),
-              child: state.status == SetupStatus.submitting
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator2(),
-                    )
-                  : Text('Finish', style: AppTextStyles.button),
-            ),
-          ],
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: state.status == SetupStatus.submitting
+                    ? null
+                    : () async => BlocProvider.of<SetupCubit>(context).submit(),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  fixedSize: Size(279, 55),
+                ),
+                child: state.status == SetupStatus.submitting
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator2(),
+                      )
+                    : Text('Finish', style: AppTextStyles.button),
+              ),
+            ],
+          ),
         ),
       ),
     );

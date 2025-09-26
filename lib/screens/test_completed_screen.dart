@@ -36,75 +36,81 @@ class TestCompleted extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
-                top: 80,
-                left: 21,
-                right: 14,
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Column(
-                    spacing: 10,
-                    children: [
-                      Text(
-                        'Test completed',
-                        style: AppTextStyles.h2.copyWith(
-                          height: 24 / AppTextStyles.h2.fontSize!,
+              SafeArea(
+                child: Stack(
+                  children: [
+                    Positioned(
+                      top: 80,
+                      left: 21,
+                      right: 14,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          spacing: 10,
+                          children: [
+                            Text(
+                              'Test completed',
+                              style: AppTextStyles.h2.copyWith(
+                                height: 24 / AppTextStyles.h2.fontSize!,
+                              ),
+                            ),
+                            Column(
+                              children: [
+                                Text(
+                                  'You are signed in as:',
+                                  style: AppTextStyles.pSemiBold,
+                                  textAlign: TextAlign.center,
+                                ),
+                                Text(
+                                  state.user?.email ?? '',
+                                  style: AppTextStyles.pSemiBold,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                Text(
+                                  'Your text is:',
+                                  style: AppTextStyles.pSemiBold,
+                                  textAlign: TextAlign.center,
+                                ),
+                                Text(
+                                  state.text ?? '',
+                                  style: AppTextStyles.pSemiBold,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-                      Column(
-                        children: [
-                          Text(
-                            'You are signed in as:',
-                            style: AppTextStyles.pSemiBold,
-                            textAlign: TextAlign.center,
-                          ),
-                          Text(
-                            state.user?.email ?? '',
-                            style: AppTextStyles.pSemiBold,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          Text(
-                            'Your text is:',
-                            style: AppTextStyles.pSemiBold,
-                            textAlign: TextAlign.center,
-                          ),
-                          Text(
-                            state.text ?? '',
-                            style: AppTextStyles.pSemiBold,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: 45,
-                left: 51,
-                right: 45,
-                child: ElevatedButton(
-                  onPressed: () {
-                    context.read<AuthSessionCubit>().signOut();
-                    context.go('/signin');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
                     ),
-                    fixedSize: Size(279, 55),
-                  ),
-                  child: Center(
-                    child: Text(
-                      'Log Out',
-                      style: AppTextStyles.button.copyWith(fontSize: 23),
+                    Positioned(
+                      bottom: 45,
+                      left: 51,
+                      right: 45,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          context.read<AuthSessionCubit>().signOut();
+                          context.go('/signin');
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.accent,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          fixedSize: Size(279, 55),
+                        ),
+                        child: Center(
+                          child: Text(
+                            'Log Out',
+                            style: AppTextStyles.button.copyWith(fontSize: 23),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ],
